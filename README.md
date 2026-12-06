@@ -49,3 +49,6 @@ Never put the hub's address or folder name in any file here.
 3. The site is then at `https://<account>.github.io/<folder name>/`. `og:image` in the record pages
    already points there. Pushing makes everything here public, photos included; the login screen hides
    the pages but the files can be fetched directly.
+
+## No attendance or comments (owner, 2026-12-06)
+Record pages on this site carry no 출석 checklist and no comment box. When copying a record page in, remove the `#comments` div and the `community/config.js` + `pagecomments.js` script tags.
