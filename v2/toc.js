@@ -22,7 +22,7 @@
       '.v2toc li.l3 a{padding-left:24px;font-size:.875rem;color:#463f34}' +
       '.v2toc li.l3 a::before{content:"· ";color:#9a9488}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    var nav = document.createElement('details'); nav.className = 'v2toc'; nav.open = true;
+    var nav = document.createElement('details'); nav.className = 'v2toc'; nav.open = false;   // collapsed: tap 목차 to open
     var sm = document.createElement('summary'); sm.textContent = '목차 · ' + hs.length + '개 소제목'; nav.appendChild(sm);
     var ol = document.createElement('ol');
     hs.forEach(function (h, i) {
