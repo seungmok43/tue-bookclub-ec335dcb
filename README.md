@@ -50,5 +50,5 @@ Never put the hub's address or folder name in any file here.
    already points there. Pushing makes everything here public, photos included; the login screen hides
    the pages but the files can be fetched directly.
 
-## No attendance or comments (owner, 2026-12-06)
-Record pages on this site carry no 출석 checklist and no comment box. When copying a record page in, remove the `#comments` div and the `community/config.js` + `pagecomments.js` script tags.
+## Attendance and comments (owner, 2026-12-07)
+Record pages carry the 출석 button and the comment box, the same as the main book-club pages (owner removed them on 12-06 and asked for them back on 12-07). Keep the `#comments` div with `data-page="faith-again/<date>"` and the `community/config.js` + `pagecomments.js` script tags when copying a record page in. The host roster lists every member of the community, not only Tuesday members — the database has no group field yet.
