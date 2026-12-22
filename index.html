@@ -12,9 +12,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17p
 header{text-align:center}
 h1{font-family:var(--serif);font-weight:800;font-size:2rem;line-height:1.3;letter-spacing:-.01em}
 .sub{margin-top:8px;color:var(--muted);font-size:.9375rem;line-height:1.6}
-.photo{margin:24px 0 0}
-.photo img{display:block;width:100%;height:auto;border-radius:14px}
-.photo figcaption{margin-top:6px;text-align:center;font-size:.8125rem;color:var(--muted)}
 .card{margin-top:22px;padding:22px 20px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .card h2{font-size:.8125rem;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:8px}
 .card .when{font-family:var(--serif);font-weight:700;font-size:1.1875rem;line-height:1.5}
@@ -40,6 +37,19 @@ h1{font-family:var(--serif);font-weight:800;font-size:2rem;line-height:1.3;lette
 .sched li.done b,.sched li.off b{font-weight:600}
 .sched li.now{color:var(--accent);font-weight:700}
 .sched li em{font-style:normal;font-size:.8125rem;margin-left:auto}
+.flow{margin-top:28px}
+.flow h2{font-size:.8125rem;font-weight:800;letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
+.flow>ol{list-style:none;display:grid;gap:12px}
+.item{padding:18px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.item .when{font-family:var(--serif);font-weight:700;font-size:1.0625rem;line-height:1.5}
+.item .what{color:var(--muted);margin-top:2px}
+.item ul,.item ol{margin:10px 0 0 1.25em;display:grid;gap:6px}
+.item .note{margin-top:10px;font-size:.875rem;color:var(--muted)}
+.item.done{background:var(--surface)}
+.item.off,.item.later{padding:12px 18px;background:transparent}
+.item.off .when,.item.later .when{font-family:var(--sans);font-weight:600;font-size:.9375rem;color:var(--muted)}
+.item.now{background:#FAECEA;border-color:#E9C9C5}
+.item .tag{font-size:.8125rem;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:4px}
 footer{margin-top:40px;text-align:center;font-size:.8125rem;color:var(--muted)}
 </style>
 <meta property="og:site_name" content="BooKLove">
@@ -55,19 +65,10 @@ footer{margin-top:40px;text-align:center;font-size:.8125rem;color:var(--muted)}
 <h1>화요 저녁 북클럽</h1>
 <p class="sub">『다시, 믿음을 묻다』 · 전희준<br>화요일 저녁 7시 · 교육관 201호</p>
 </header>
-<figure class="photo"><img src="img/first-meeting-wide.jpg" width="1400" height="718" alt="화요 저녁 북클럽 첫 모임"><figcaption>2026년 12월 1일 · 첫 모임</figcaption></figure>
-<section class="card" id="last" hidden><h2>지난 모임</h2></section>
-<div class="older" id="older" hidden></div>
-<section class="card" id="next" hidden><h2>다음 모임</h2></section>
-<noscript><section class="card"><h2>모임 기록</h2><a class="btn" href="2026-12-01/">12/1 모임 기록 읽기</a></section></noscript>
-<section class="sched"><h2>일정</h2>
-<ol id="sched">
-<li data-d="2026-12-01"><b>12/1</b><span>1–2장</span></li>
-<li data-d="2026-12-08"><b>12/8</b><span>3–4장</span></li>
-<li data-d="2026-12-15" class="off"><b>12/15</b><span>쉼</span></li>
-<li data-d="2026-12-22"><b>12/22</b><span>5–6장</span></li>
-<li data-d="2026-12-29"><b>12/29</b><span>7–9장</span></li>
-</ol></section>
+<section class="flow"><h2>모임 순서</h2>
+<ol id="flow"></ol>
+<noscript><ol><li><a href="2026-12-01/">12/1 · 1–2장 기록</a></li><li><a href="2026-12-08/">12/8 · 3–4장 기록</a></li><li><a href="2026-12-22/">12/22 · 5–6장 기록</a></li></ol></noscript>
+</section>
 <footer>화요 저녁 북클럽</footer>
 </main>
 <script src="meetings.js?v=20261222"></script>
@@ -91,43 +92,28 @@ footer{margin-top:40px;text-align:center;font-size:.8125rem;color:var(--muted)}
   var past = held.filter(function (m) { return m.date < today; });
   var last = past[past.length - 1];
 
-  // 지난 모임: the most recent past meeting, its summary, and the record button (or 기록 준비 중)
-  if (last) {
-    var L = document.getElementById('last');
-    L.appendChild(h('p', 'when', md(last.date) + ' (' + dow(last.date) + ') · ' + last.range.replace(/\s*\(.*\)$/, '')));
-    if (last.summary && last.summary.length) L.appendChild(list('ul', last.summary));
-    if (last.record) { var a = h('a', 'btn', '모임 기록 읽기'); a.href = last.record; L.appendChild(a); }
-    else L.appendChild(h('p', 'note', '기록 준비 중'));
-    L.hidden = false;
-  }
-  // older records: only when two or more past meetings have a record
-  var recs = past.filter(function (m) { return m.record; });
-  if (recs.length >= 2) {
-    var O = document.getElementById('older');
-    recs.filter(function (m) { return m !== last; }).reverse().forEach(function (m) {
-      var a = h('a', null, [h('b', null, md(m.date)), h('span', null, m.range.replace(/\s*\(.*\)$/, '') + ' 기록')]); a.href = m.record; O.appendChild(a);
-    });
-    O.hidden = false;
-  }
-  // 다음 모임: date line, range · topics, three one-sentence questions
-  var N = document.getElementById('next');
-  if (up[0] && up[0].rest) N.appendChild(h('p', 'rest', md(up[0].date) + '는 쉽니다'));
-  if (next) {
-    N.appendChild(h('p', 'when', md(next.date) + ' (' + dow(next.date) + ') 저녁 7시 · 교육관 201호'));
-    N.appendChild(h('p', 'what', next.range + (next.topics ? ' · ' + next.topics : '')));
-    if (next.questions && next.questions.length) N.appendChild(list('ol', next.questions));
-    else N.appendChild(h('p', 'note', '질문은 모임 전 주에 올라옵니다'));
-    N.appendChild(h('p', 'note', '다 못 읽어도 괜찮습니다'));
-  } else {
-    N.appendChild(h('p', 'when', '이 책의 모임을 모두 마쳤습니다'));
-  }
-  N.hidden = false;
-  // 일정: mark done / next
-  [].forEach.call(document.querySelectorAll('#sched li'), function (li) {
-    var d = li.getAttribute('data-d');
-    if (next && d === next.date) { li.classList.add('now'); li.appendChild(h('em', null, '다음 모임')); }
-    else if (d < today && !li.classList.contains('off')) li.classList.add('done');
+  // one list in date order: past meetings (summary + record), rest weeks, the next meeting (questions), later dates
+  var F = document.getElementById('flow');
+  M.forEach(function (m) {
+    var li;
+    if (m.rest) { li = h('li', 'item off', [h('p', 'when', md(m.date) + ' (' + dow(m.date) + ') · 쉼')]); F.appendChild(li); return; }
+    var range = m.range.replace(/\s*\(.*\)$/, '');
+    if (m.date < today) {
+      li = h('li', 'item done', [h('p', 'when', md(m.date) + ' (' + dow(m.date) + ') · ' + range)]);
+      if (m.summary && m.summary.length) li.appendChild(list('ul', m.summary));
+      if (m.record) { var a = h('a', 'btn', '모임 기록 읽기'); a.href = m.record; li.appendChild(a); }
+      else li.appendChild(h('p', 'note', '기록 준비 중'));
+    } else if (m === next) {
+      li = h('li', 'item now', [h('p', 'tag', '다음 모임'), h('p', 'when', md(m.date) + ' (' + dow(m.date) + ') 저녁 7시 · 교육관 201호'), h('p', 'what', m.range + (m.topics ? ' · ' + m.topics : ''))]);
+      if (m.questions && m.questions.length) li.appendChild(list('ol', m.questions));
+      else li.appendChild(h('p', 'note', '질문은 모임 전 주에 올라옵니다'));
+      li.appendChild(h('p', 'note', '다 못 읽어도 괜찮습니다'));
+    } else {
+      li = h('li', 'item later', [h('p', 'when', md(m.date) + ' (' + dow(m.date) + ') · ' + range)]);
+    }
+    F.appendChild(li);
   });
+  if (!next) F.appendChild(h('li', 'item', [h('p', 'when', '이 책의 모임을 모두 마쳤습니다')]));
 })();
 </script>
 </body></html>
