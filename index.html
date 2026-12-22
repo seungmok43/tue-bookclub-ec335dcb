@@ -87,9 +87,10 @@ footer{margin-top:40px;text-align:center;font-size:.8125rem;color:var(--muted)}
   }
   function list(tag, xs) { return h(tag, null, xs.map(function (s) { return h('li', null, s); })); }
   var held = M.filter(function (m) { return !m.rest; });
-  var up = M.filter(function (m) { return m.date >= today; });              // a meeting stays "next" through its own day
+  function held_(m) { return m.date < today || !!m.record; }                 // a meeting is done once its day has passed or its record is up
+  var up = M.filter(function (m) { return !held_(m) && (m.rest ? m.date >= today : true); });
   var next = up.filter(function (m) { return !m.rest; })[0];
-  var past = held.filter(function (m) { return m.date < today; });
+  var past = held.filter(held_);
   var last = past[past.length - 1];
 
   // one list in date order: past meetings (summary + record), rest weeks, the next meeting (questions), later dates
@@ -98,7 +99,7 @@ footer{margin-top:40px;text-align:center;font-size:.8125rem;color:var(--muted)}
     var li;
     if (m.rest) { li = h('li', 'item off', [h('p', 'when', md(m.date) + ' (' + dow(m.date) + ') · 쉼')]); F.appendChild(li); return; }
     var range = m.range.replace(/\s*\(.*\)$/, '');
-    if (m.date < today) {
+    if (held_(m)) {
       li = h('li', 'item done', [h('p', 'when', md(m.date) + ' (' + dow(m.date) + ') · ' + range)]);
       if (m.summary && m.summary.length) li.appendChild(list('ul', m.summary));
       if (m.record) { var a = h('a', 'btn', '모임 기록 읽기'); a.href = m.record; li.appendChild(a); }
