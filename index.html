@@ -1,83 +1,93 @@
 <!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>화요 저녁 북클럽 · 다시, 믿음을 묻다</title>
+<title>화·수·금 북클럽</title>
 <style>
-:root{--bg:#FBF9F4;--surface:#F3EEE4;--ink:#23201B;--muted:#6B6459;--accent:#8C2F39;--line:#E3DCCF;
-  --serif:'Nanum Myeongjo',Georgia,'Apple SD Gothic Neo',serif;--sans:'Pretendard','Apple SD Gothic Neo','맑은 고딕',system-ui,sans-serif}
+:root{--bg:#FBF9F4;--surface:#F3EEE4;--ink:#23201B;--muted:#6B6459;--accent:#9A3B2E;--line:#E3DCCF;
+--tue:#3d5a80;--tue-soft:#e8eef6;--wed:#3f6f63;--wed-soft:#e7f0ec;--fri:#8a6d1f;--fri-soft:#f4eeda;
+--serif:'Nanum Myeongjo',Georgia,'Apple SD Gothic Neo',serif;
+--sans:'Pretendard','Apple SD Gothic Neo','맑은 고딕',system-ui,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
-.col{max-width:560px;margin:0 auto;padding:40px 20px 56px}
-header{text-align:center}
-h1{font-family:var(--serif);font-weight:800;font-size:2rem;line-height:1.3;letter-spacing:-.01em}
-.sub{margin-top:8px;color:var(--muted);font-size:.9375rem;line-height:1.6}
-.card{margin-top:22px;padding:22px 20px;background:#fff;border:1px solid var(--line);border-radius:14px}
-.card h2{font-size:.8125rem;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:8px}
-.card .when{font-family:var(--serif);font-weight:700;font-size:1.1875rem;line-height:1.5}
-.card .what{color:var(--muted);margin-top:2px}
-.card ul,.card ol{margin:14px 0 0 1.25em;display:grid;gap:8px}
-.card li{line-height:1.7}
-.card .note{margin-top:14px;font-size:.875rem;color:var(--muted)}
-.card .rest{margin-bottom:10px;padding:8px 12px;background:var(--surface);border-radius:10px;font-size:.9375rem;font-weight:700}
-#last{background:var(--surface);border-color:var(--line)}
-#last h2{color:var(--muted)}
-#next{background:#FAECEA;border-color:#E9C9C5}
-#next .rest{background:#fff}
-.btn{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:18px;border-radius:24px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
-.older{margin-top:12px;display:grid;gap:2px}
-.older a{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 4px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:.9375rem}
-.older a span{color:var(--muted)}
-.sched{margin-top:34px}
-.sched h2{font-size:.8125rem;font-weight:800;letter-spacing:.14em;color:var(--muted);margin-bottom:6px}
-.sched ol{list-style:none}
-.sched li{display:flex;gap:14px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:.9375rem}
-.sched li b{min-width:3.2em}
-.sched li.done,.sched li.off{color:var(--muted)}
-.sched li.done b,.sched li.off b{font-weight:600}
-.sched li.now{color:var(--accent);font-weight:700}
-.sched li em{font-style:normal;font-size:.8125rem;margin-left:auto}
-.flow{margin-top:28px}
-.flow h2{font-size:.8125rem;font-weight:800;letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
-.flow>ol{list-style:none;display:grid;gap:12px}
-.item{padding:18px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
-.item .when{font-family:var(--serif);font-weight:700;font-size:1.0625rem;line-height:1.5}
-.item .what{color:var(--muted);margin-top:2px}
-.item ul,.item ol{margin:10px 0 0 1.25em;display:grid;gap:6px}
-.item .note{margin-top:10px;font-size:.875rem;color:var(--muted)}
-.item.done{background:var(--surface)}
-.item.off,.item.later{padding:12px 18px;background:transparent}
-.item.off .when,.item.later .when{font-family:var(--sans);font-weight:600;font-size:.9375rem;color:var(--muted)}
-.item.now{background:#FAECEA;border-color:#E9C9C5}
-.item .tag{font-size:.8125rem;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:4px}
-footer{margin-top:40px;text-align:center;font-size:.8125rem;color:var(--muted)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;font-size:18px;letter-spacing:-.003em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:680px;margin:0 auto;padding:0 24px 100px}
+.page-hero,.chead{text-align:center}
+.page-hero{padding:44px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;letter-spacing:.26em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.page-hero h1{font-family:var(--serif);font-size:clamp(2rem,1.5rem+2.5vw,3rem);line-height:1.2;margin:16px 0 8px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.author{font-size:16px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.chips span,.chips a{background:#fff;border:1px solid var(--line);border-radius:22px;padding:5px 15px;font-size:13px;color:var(--muted);font-weight:600;text-decoration:none}
+.chips.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;font-size:15px;color:var(--ink)}
+.club{padding-top:44px;margin-top:8px;scroll-margin-top:8px}
+.club+.club{border-top:1px solid var(--line);margin-top:48px}
+.hcover{margin:22px auto 20px;width:118px}
+.hcover img{width:118px;border-radius:6px;box-shadow:0 12px 30px rgba(80,60,30,.20)}
+.chead h2{font-family:var(--serif);font-size:clamp(1.6rem,1.3rem+1.4vw,2.1rem);line-height:1.3;font-weight:700;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.flowh{font-family:var(--serif);font-size:1.35rem;font-weight:700;margin:2.2rem 0 1rem}
+.timeline{display:flex;flex-direction:column;gap:14px}
+.sess{display:flex;gap:16px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:17px 18px;box-shadow:0 2px 12px rgba(120,100,60,.05)}
+.sess .snum{flex:0 0 44px;text-align:center;padding-top:2px}
+.sess .snum .n{font-family:var(--serif);font-size:1.45rem;font-weight:700;color:var(--accent);line-height:1}
+.sess .snum .b{display:inline-block;margin-top:9px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px;white-space:nowrap;background:#fff}
+.b.t{color:var(--tue)}.b.w{color:var(--wed)}.b.f{color:var(--fri)}
+.sess:has(.b.t).has{background:var(--tue-soft);border-color:transparent;border-left:4px solid var(--tue)}
+.sess:has(.b.w).has{background:var(--wed-soft);border-color:transparent;border-left:4px solid var(--wed)}
+.sess:has(.b.f).has{background:var(--fri-soft);border-color:transparent;border-left:4px solid var(--fri)}
+.sess .sbody{flex:1;min-width:0}
+.sess .sdate{font-size:14px;color:var(--muted);font-weight:600}
+.sess .spart{font-family:var(--serif);font-size:1.14rem;font-weight:700;margin:3px 0 7px;line-height:1.45}
+.sess .spoint{font-size:16px;color:#4a4235;line-height:1.75}
+.sess .spoint span{display:block}
+.sess .spoint span+span{margin-top:.35em}
+.sess .slink{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:15px;font-weight:700;color:var(--accent);text-decoration:none}
+.sess .snote{margin-top:10px;font-size:14px;color:var(--muted)}
+.sess.next{background:#fff;border-color:#e2d3b4;border-left:4px solid var(--accent)}
+.sess.next .snum .b{background:var(--accent);color:#fff}
+.sess.next .when{font-family:var(--serif);font-size:1.14rem;font-weight:700;line-height:1.5;margin-top:2px}
+.sess.next ol{margin:12px 0 0 1.2em;display:grid;gap:8px;font-size:16px;line-height:1.75}
+.sess.rest,.sess.later{padding:11px 18px;box-shadow:none;background:transparent}
+.sess.rest .sdate,.sess.later .sdate{font-size:15px}
+footer{margin-top:80px;padding:40px 0 20px;border-top:1px solid var(--line);text-align:center}
+.foot-mark{font-family:var(--serif);font-size:18px}
+.priv{margin-top:10px;font-size:13px;color:#9a9488}
+@media(max-width:560px){body{font-size:16px}.wrap{padding:0 18px 80px}.sess{gap:12px;padding:15px 15px}.sess .snum{flex-basis:40px}}
 </style>
 <meta property="og:site_name" content="BooKLove">
 <meta property="og:type" content="website">
-<meta property="og:title" content="화요 저녁 북클럽 · 다시, 믿음을 묻다">
-<meta property="og:description" content="화요일 저녁 7시 · 교육관 201호 — 모임 기록과 이번 주 모임">
+<meta property="og:title" content="화·수·금 북클럽">
+<meta property="og:description" content="화요 저녁 · 수요 오전 · 금요 저녁 — 모임 기록과 다음 모임">
 <meta property="og:image" content="https://seungmok43.github.io/tue-bookclub-ec335dcb/covers/faith-again.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<!-- season:start (remove these two lines and season.css/season.js to drop the seasonal look) -->
+<link rel="stylesheet" href="season.css"><script src="season.js"></script>
+<!-- season:end -->
 <script src="v2/gate.js"></script>
 </head><body>
-<main class="col">
-<header>
-<h1>화요 저녁 북클럽</h1>
-<p class="sub">『다시, 믿음을 묻다』 · 전희준<br>화요일 저녁 7시 · 교육관 201호</p>
-</header>
-<section class="flow"><h2>모임 순서</h2>
-<ol id="flow"></ol>
-<noscript><ol><li><a href="2026-12-01/">12/1 · 1–2장 기록</a></li><li><a href="2026-12-08/">12/8 · 3–4장 기록</a></li><li><a href="2026-12-22/">12/22 · 5–6장 기록</a></li></ol></noscript>
-</section>
-<footer>화요 저녁 북클럽</footer>
-</main>
-<script src="meetings.js?v=20261222"></script>
+<div class="wrap">
+<div class="page-hero">
+<div class="eyebrow">BooKLove · 북클럽</div>
+<h1>화·수·금 북클럽</h1>
+<div class="author">화요 저녁 · 수요 오전 · 금요 저녁</div>
+<nav class="chips jump" aria-label="북클럽"><a href="#tue">화요</a><a href="#wed">수요</a><a href="#fri">금요</a></nav>
+</div>
+<div id="clubs"></div>
+<noscript><ul>
+<li>화요 · <a href="2026-12-01/">12/1 기록</a> · <a href="2026-12-08/">12/8 기록</a> · <a href="2026-12-22/">12/22 기록</a></li>
+<li>수요 · <a href="wed/2026-11-11/">11/11 기록</a> · <a href="wed/2026-11-18/">11/18 기록</a> · <a href="wed/2026-12-16/">12/16 기록</a></li>
+<li>금요 · <a href="fri/2026-12-18/">12/18 기록</a></li>
+</ul></noscript>
+<footer><div class="foot-mark">화·수·금 북클럽</div>
+<div class="priv">이 페이지는 검색에 노출되지 않으며, 링크를 아는 분만 열람할 수 있습니다.</div></footer>
+</div>
+<script src="meetings.js?v=20261223b"></script>
 <script>
 (function () {
-  var M = window.TUE_MEETINGS; if (!M || !M.length) return;
+  var C = window.CLUBS; if (!C || !C.length) return;
   var q = /[?&]today=(\d{4}-\d{2}-\d{2})/.exec(location.search);          // test override only
   var today = q ? q[1] : new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
-  var DAY = '일월화수목금토';
+  var DAY = '일월화수목금토', BADGE = { tue: ['t', '화요'], wed: ['w', '수요'], fri: ['f', '금요'] };
   function md(d) { var p = d.split('-'); return +p[1] + '/' + +p[2]; }
   function dow(d) { return DAY[new Date(d + 'T00:00:00Z').getUTCDay()]; }
   function h(tag, cls, kids) {
@@ -85,36 +95,53 @@ footer{margin-top:40px;text-align:center;font-size:.8125rem;color:var(--muted)}
     [].concat(kids || []).forEach(function (k) { if (k != null) e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k); });
     return e;
   }
-  function list(tag, xs) { return h(tag, null, xs.map(function (s) { return h('li', null, s); })); }
-  var held = M.filter(function (m) { return !m.rest; });
   function held_(m) { return m.date < today || !!m.record; }                 // a meeting is done once its day has passed or its record is up
-  var up = M.filter(function (m) { return !held_(m) && (m.rest ? m.date >= today : true); });
-  var next = up.filter(function (m) { return !m.rest; })[0];
-  var past = held.filter(held_);
-  var last = past[past.length - 1];
+  var ROOT = document.getElementById('clubs');
 
-  // one list in date order: past meetings (summary + record), rest weeks, the next meeting (questions), later dates
-  var F = document.getElementById('flow');
-  M.forEach(function (m) {
-    var li;
-    if (m.rest) { li = h('li', 'item off', [h('p', 'when', md(m.date) + ' (' + dow(m.date) + ') · 쉼')]); F.appendChild(li); return; }
-    var range = m.range.replace(/\s*\(.*\)$/, '');
-    if (held_(m)) {
-      li = h('li', 'item done', [h('p', 'when', md(m.date) + ' (' + dow(m.date) + ') · ' + range)]);
-      if (m.summary && m.summary.length) li.appendChild(list('ul', m.summary));
-      if (m.record) { var a = h('a', 'btn', '모임 기록 읽기'); a.href = m.record; li.appendChild(a); }
-      else li.appendChild(h('p', 'note', '기록 준비 중'));
-    } else if (m === next) {
-      li = h('li', 'item now', [h('p', 'tag', '다음 모임'), h('p', 'when', md(m.date) + ' (' + dow(m.date) + ') 저녁 7시 · 교육관 201호'), h('p', 'what', m.range + (m.topics ? ' · ' + m.topics : ''))]);
-      if (m.questions && m.questions.length) li.appendChild(list('ol', m.questions));
-      else li.appendChild(h('p', 'note', '질문은 모임 전 주에 올라옵니다'));
-      li.appendChild(h('p', 'note', '다 못 읽어도 괜찮습니다'));
-    } else {
-      li = h('li', 'item later', [h('p', 'when', md(m.date) + ' (' + dow(m.date) + ') · ' + range)]);
+  // one section per club (화요 · 수요 · 금요): book head, then its meetings in date order as session cards
+  C.forEach(function (c) {
+    var M = c.meetings || [], bd = BADGE[c.id] || ['', c.name];
+    var up = M.filter(function (m) { return !held_(m) && (m.rest ? m.date >= today : true); });
+    var next = up.filter(function (m) { return !m.rest; })[0];
+    var img = h('img'); img.src = c.cover; img.alt = c.book + ' 표지';
+    var chips = h('div', 'chips', [h('span', null, c.when)]);
+    if (c.place) chips.appendChild(h('span', null, c.place));
+    var T = h('div', 'timeline');
+    var S = h('section', 'club', [h('div', 'chead', [h('div', 'eyebrow', c.name), h('div', 'hcover', [img]), h('h2', null, c.book), h('div', 'author', c.author), chips]),
+      h('h3', 'flowh', '흐름'), T]);
+    S.id = c.id;
+    var n = 0;
+    M.forEach(function (m) {
+      if (m.rest) { T.appendChild(h('div', 'sess rest', [h('div', 'sbody', [h('div', 'sdate', md(m.date) + ' (' + dow(m.date) + ') · 쉼')])])); return; }
+      n++;
+      var range = (m.range || '').replace(/\s*\(.*\)$/, '');
+      var part = range ? [range, m.topics].filter(Boolean).join(' — ') : '';   // no range: topics line shown as plain text below
+      var card;
+      if (held_(m)) {
+        var body = h('div', 'sbody', [h('div', 'sdate', m.date + ' (' + dow(m.date) + ')'), part ? h('div', 'spart', part) : (m.topics ? h('div', 'snote', m.topics) : null)]);
+        if (m.summary && m.summary.length) body.appendChild(h('div', 'spoint', m.summary.map(function (s) { return h('span', null, s); })));
+        if (m.record) { var a = h('a', 'slink', '이 회차 기록 보기 →'); a.href = m.record; body.appendChild(a); }
+        else body.appendChild(h('div', 'snote', '기록 준비 중'));
+        card = h('div', 'sess has', [h('div', 'snum', [h('div', 'n', String(n)), h('span', 'b ' + bd[0], bd[1])]), body]);
+      } else if (m === next) {
+        var what = [m.range, m.topics].filter(Boolean).join(' · ');
+        var nb = h('div', 'sbody', [h('div', 'when', md(m.date) + ' (' + dow(m.date) + ') ' + (m.day ? m.day + ' ' : '') + c.time + (c.place ? ' · ' + c.place : '')),
+          what ? h('div', 'spoint', what) : null]);
+        if (m.questions && m.questions.length) nb.appendChild(h('ol', null, m.questions.map(function (s) { return h('li', null, s); })));
+        else nb.appendChild(h('div', 'snote', '질문은 모임 전 주에 올라옵니다'));
+        nb.appendChild(h('div', 'snote', '다 못 읽어도 괜찮습니다'));
+        card = h('div', 'sess next', [h('div', 'snum', [h('div', 'n', String(n)), h('span', 'b', '다음 모임')]), nb]);
+      } else {
+        card = h('div', 'sess later', [h('div', 'sbody', [h('div', 'sdate', md(m.date) + ' (' + dow(m.date) + ')' + (range ? ' · ' + range : ''))])]);
+      }
+      T.appendChild(card);
+    });
+    if (!next) {
+      if (c.pending) T.appendChild(h('div', 'sess next', [h('div', 'snum', [h('span', 'b', '다음 모임')]), h('div', 'sbody', [h('div', 'when', c.pending)])]));
+      else T.appendChild(h('div', 'sess later', [h('div', 'sbody', [h('div', 'when', '이 책의 모임을 모두 마쳤습니다')])]));
     }
-    F.appendChild(li);
+    ROOT.appendChild(S);
   });
-  if (!next) F.appendChild(h('li', 'item', [h('p', 'when', '이 책의 모임을 모두 마쳤습니다')]));
 })();
 </script>
 </body></html>

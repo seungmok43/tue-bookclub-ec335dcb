@@ -1,7 +1,7 @@
 {
-  "name": "화요 저녁 북클럽",
-  "short_name": "화요북클럽",
-  "description": "화요 저녁 북클럽 — 『다시, 믿음을 묻다』 모임 기록",
+  "name": "화·수·금 북클럽",
+  "short_name": "북클럽",
+  "description": "화·수·금 북클럽 — 모임 기록과 다음 모임",
   "id": "./",
   "start_url": "./",
   "scope": "./",

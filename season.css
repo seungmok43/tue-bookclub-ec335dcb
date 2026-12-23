@@ -1,0 +1,14 @@
+/* Christmas look — only under html.xmas (set by season.js by date). Deep green, warm red, gold; one small star. */
+.xmas body::before{content:"★  기쁜 성탄입니다";display:block;text-align:center;background:#1f4d3a;color:#f1dfae;font-weight:700;font-size:.875rem;letter-spacing:.14em;padding:10px 12px;
+  background-image:radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1.6px);
+  background-size:46px 46px,29px 29px;background-position:0 0,13px 17px}
+/* record pages: light touch */
+.xmas .hero .eyebrow{color:#a8322a}
+.xmas .lead{background:#1f4d3a}
+.xmas .lead .qm{color:#e2c06a}
+/* landing */
+.xmas .page-hero .eyebrow,.xmas .club .eyebrow{color:#a8322a}
+.xmas .page-hero h1::after{content:"★";display:block;font-size:1rem;color:#c9a227;margin-top:6px}
+.xmas .chips.jump a{border-color:#c9d9cf;color:#1f4d3a}
+.xmas .sess.next{background:#fdf6ec;border-color:#e3c98a;border-left:4px solid #a8322a}
+.xmas .sess.next .b{background:#1f4d3a;color:#f1dfae}
